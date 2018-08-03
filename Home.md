@@ -1,0 +1,323 @@
+# **Welcome to Kotlin Commons!**
+
+Why did I decide to do this library? When you're developing an app, you _copy-paste_ the same code over and over again, with the same mistakes. So I decided to build this library to reduce boilerplate, and that's how this library was born. It's under constant development and you can use it anytime you want.
+
+
+# **Setup**
+
+This library is available _via_ Jitpack ([here](https://jitpack.io/#org.bitbucket.mchaveza/commons-kotlin))
+
+ 1. Add it in your root build.gradle at the end of repositories:
+
+```java
+allprojects {
+	repositories {
+		...
+		maven { url 'https://jitpack.io' }
+	}
+}
+```
+
+ 2. Add the dependency:
+```java
+dependencies {
+	implementation 'org.bitbucket.mchaveza:commons-kotlin:$version'
+}
+```
+
+
+## **What's inside it?**
+
+You have multiple features within this library:
+
+ 1. Shared Preferences
+ 2. Runtime Permissions Manager
+ 3. Geocoder Manager
+ 4. Tracking Manager (for tracking user's location)
+ 5. Maps Manager
+ 6. Connectivity Manager
+ 7. Validator Utils
+ 8. Image Compression
+ 9. Fingerprint Authentication
+ 10. Barcode Generation 
+ 11. Bonus stuff 
+
+## **1. Shared Preferences**
+
+This feature provides a persistent store for simple data. Data is persisted to disk asynchronously. You can save Int, String or Boolean. And you can even clear preferences.
+
+### **Usage**
+
+```kotlin
+val preferences = SharedPreferencesManager(context)
+preferences.setStringPreference(PARAM_NAME, value)
+preferences.getStringPreference(PARAM_NAME, defaultValue)
+preferences.clearPreferences(PARAM_NAME)
+```
+
+## **2. Runtime Permissions Manager**
+
+This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
+
+### **Usage**
+
+```kotlin
+/**
+* Let's instantiate class manager. It requires to
+* implement PermissionCallback in your class for
+* it to work properly.
+*/
+val permissionManager = PermissionManager(activity, this)
+permissionManager.requestSinglePermission(Manifest.permission.GET_ACCOUNTS)
+permissionManager.permissionGranted(Manifest.permission.ACCESS_FINE_LOCATION)
+
+override fun onPermissionGranted(permission: String) {  
+	//Permission was granted. Do something
+}
+
+override fun onPermissionDenied(permission: String){
+	//Permission was denied. Handle it as you want
+}
+```
+
+
+## **3. Geocoder Manager**
+
+This feature is currently under development. For now you can only get the postal code related to your location.
+
+### **Usage**
+
+```kotlin
+val geocoder = GeocoderManager(context)
+val postalCode = geocoder.getPostalCodeByCoordinates(context, location.latitude, location.longitude, errorString)
+
+```
+
+## **4. Tracking Manager (GPS)**
+
+This feature allows you to detect user's location with a very easy setup.
+
+### **Usage**
+
+```kotlin
+//Your class needs to implement LocationHasChangedCallback
+class MyClass : LocationHasChangedCallback{
+	...
+	val trackingManager = TrackingManager(context)
+	// Start receiving location updates
+	trackingManager.startLocationUpdates(this)
+	//let's check if location services are running
+	val canGetLocation = trackingManager.areLocationServicesEnabled()
+	...
+
+	//In here we get your last location
+	override fun onLocationHasChanged(location: Location){
+	}
+	
+	//Let's handle exceptions related to location detection
+	override fun onLocationHasChangedError(error: Exception){
+	}
+
+	//Don't forget to stop updates when activity's
+	//on the background
+	override fun onPause(){
+		super.onPause()
+		trackingManager.stopLocationUpdates()
+	}
+}
+```
+
+## **5. Maps Manager**
+
+This library contains many extensions and utilities to use Google Maps. You can style your map very easily, or set a custom bitmap marker with barely 1 or 2 lines of code.
+
+### **Usage**
+
+```kotlin
+val mapsManager = MapsManager(context)
+//Setting the map in current position with desired zoom
+googleMap.setCurrentPosition(latLng, zoom)
+//Set Aubergine style to map (includes many others)
+googleMap.setMapStyle(context, MapStyles.Aubergine)
+//Setting style according to the daylight
+googleMap.setDaylightStyle(context)
+//Setting marker with desired icon
+googleMap.addMarker(new MarkerOptions()  
+ .position(position)  
+ .icon(BitmapDescriptorFactory.fromBitmap(mapsManager.getMarkerBitmapFromView(R.drawable.ic_custom_marker))))
+ //Centering camera with a marker list provided
+googleMap.centerMarkers(context, markersList)
+```
+
+
+## **6. Connectivity Manager**
+
+You can check whether user's device is connected to the Internet or not.
+
+### **Usage**
+
+```kotlin
+val connection = ConnectivityManager(context)
+connection.isConnected()
+connection.isConnectedWifi()
+connection.isConnectedMobile()
+```
+
+## **7. Validator Utils**
+
+Utility to validate fields very easy.
+
+### **Usage**
+
+```kotlin
+val isValid : Boolean = ValidatorUtils.isEmailValid(textInputLayout, editText, wrongFormatString, emptyFieldString)
+val isEmptyField = ValidatorUtils.isEmptyField(textInputLayout, editText, emptyFieldString)
+val isFieldLongEnough= ValidatorUtils.isFieldLongEnough(textInputLayout, editText, length, fieldMessageString)
+```
+
+## **8. Image Compression**
+
+This tool helps you when you want to send an image to the server. In most cases, you need to resize it before sending it. That's what this tool is here for. 
+
+First of all, you need to implement ImageCompression's interface. Then you need to call *compressImage* method to compress the image. And that's it.
+
+### **Usage**
+```kotlin
+class MyClass: ImageCompression.ImageCompressionCallback{
+	
+	private val imageCompression = ImageCompression(context, this)
+	
+	imageCompression.compressImage(uri) 
+
+	override fun onImageCompressed(image: Bitmap, fileSize: String, base64Image: String) {
+		//Here we have our image compressed
+	}
+	override fun onImageCompressedError(error: Throwable) {
+		//We can handle errors in here
+	}
+}
+```
+
+## **9. Fingerprint Authentication**
+
+The process to authenticate users with fingerprint detection might lead us to bang our heads with the wall. It's a long process to make it work and takes a lot of validations. That's why it was included in here. 
+
+This library provides all the validations required, and the authentication process fully automated. All you need to do is create an instance of *FingerPrintUtils* class and call different methods (depending on your needs). Beside all of this, you also need to implement their callbacks.
+
+If you want to check if the user's device support fingerprint authentication, you must implement *mBasicCallback* in your class. And if you're gonna be using the auth process, you need *mAuthCallback* to handle responses and errors (if present).
+
+### **Usage**
+
+First of all, we need to instantiate our class.
+```kotlin
+...
+val fingerPrintManager = FingerPrintUtils(context, mBasicListener, mAuthListener) 
+```
+Then, if we're gonna check user's device, we do it like this:
+
+```kotlin
+//Let's check if user's device supports fingerprint authentication
+fingerPrintManager.validateFingerPrint()
+
+override fun onNoFingerPrintSensor(){
+	//Device doesn't support this authentication method
+}  
+override fun onFingerPrintPermissionDenied(){
+	//User has explicitly rejected permission
+}    
+
+override fun onNoFingerPrintRegistered()  {
+	//The user doesn't have any fingerprint registered previously
+}  
+override fun onLockScreenSecurityDisabled()  {
+	//The user doesn't have PIN or pattern to unlock device
+}  
+override fun onFingerPrintReady(){
+	//Device is ready to start authentication
+}  
+```
+
+If everything's ok, we can go on with the process.
+
+```kotlin
+//Let's start listening for our sensor
+fingerPrintManager.startAuthProcess()
+
+override fun onAuthProcessFailed(error: Throwable)  {
+	//Request another authentication method. This is unrecoverable error
+}
+override fun onAuthenticationError(errorCode: Int, errString: CharSequence?)  {
+	//Something went wrong with authentication. We can try again
+}
+override fun onAuthenticationFailed(){
+	//The fingerprint wasn't recognized. We can keep trying
+}  
+override fun onAuthenticationHelp(helpCode: Int, helpString: CharSequence?){
+	//This may happen when you move your finger too fast
+}
+  
+override fun onAuthenticationSucceeded(result: FingerprintManager.AuthenticationResult?){
+	//Fingerprint was recognized. The process is over.
+}  
+override fun onTooManyAttempts(errorCode: Int, errString: CharSequence?){
+	//There were many failed attempts. You need to try another method.
+}
+```
+
+## **10. Barcode Generation**
+This feature allows you to generate QR within ImageView in one single step. Is included as extension, so you can call it everywhere without the need to instantiate some class.
+
+### **Usage**
+```kotlin
+//If you want to display barcode
+ivQrCode.loadBarcode(text, BarcodeFormat.CODABAR)
+//QRCode
+ivQrCode.loadBarcode(text, BarcodeFormat.QR_CODE)
+```
+
+
+## **11. Bonus Stuff**
+This library also includes useful stuff you may want to use in your project, such as *Material Design Palette*, with every color you can imagine. You simply need to specify the color (blue, green, grey, etc.) and the alpha value represented in a range from 100 to 900.
+
+### **Usage**
+```kotlin
+...
+//To specify a light grey
+tvText.setColor(ContextCompat.getColor(context, R.color.md_grey_200))
+//This is some darker blue
+tvText.setColor(ContextCompat.getColor(context, R.color.md_blue_800))
+```
+
+Along with this features, you can also find some useful extensions. For instance, you can load url images into ImageView.
+
+### **Usage**
+```kotlin
+...
+//You can also set the scale type
+ivUser.loadUrl(url, RequestOptions.fitCenter())
+//And you can round it with no problem
+ivUser.loadCircularView(url or bitmap)
+```
+
+You can change the visibility of a view by only calling *gone()* or *visible()* methods.
+
+### **Usage**
+```kotlin
+...
+view.gone()
+view.visible()
+```
+
+Are you tired of fragment transactions? Well, I have good news. You can simplify all those lines of code into this one:
+```kotlin
+...
+fragmentManager.replaceFragment(container, yourFragment)
+//if you want to allow state loss 
+fragmentManager.replaceFragmentAllowingStateLoss(container, yourFragment)
+```
+You want to generate random numbers? You got it! You simply need to do the following:
+```kotlin
+...
+//Generate random numbers from 1 to 10
+(0..10).random()
+```
