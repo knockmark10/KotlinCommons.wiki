@@ -4,6 +4,7 @@ Why did I decide to do this library? When you're developing an app, you _copy-pa
 
 
 # **Setup**
+[![](https://jitpack.io/v/knockmark10/KotlinCommons.svg)](https://jitpack.io/#knockmark10/KotlinCommons)
 
 This library is available _via_ Jitpack ([here](https://jitpack.io/#org.bitbucket.mchaveza/commons-kotlin))
 
