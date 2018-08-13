@@ -22,7 +22,7 @@ allprojects {
  2. Add the dependency:
 ```java
 dependencies {
-	implementation 'org.bitbucket.mchaveza:commons-kotlin:$version'
+	implementation 'com.github.knockmark10:KotlinCommons:$version'
 }
 ```
 
