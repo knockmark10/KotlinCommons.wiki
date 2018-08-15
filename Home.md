@@ -57,21 +57,12 @@ You have multiple features within this library:
 
 This feature provides a persistent store for simple data. Data is persisted to disk asynchronously. You can save Int, String or Boolean. And you can even clear preferences.
 
-### **Usage**
-
-```kotlin
-val preferences = SharedPreferencesManager(context)
-preferences.setStringPreference(PARAM_NAME, value)
-preferences.getStringPreference(PARAM_NAME, defaultValue)
-preferences.clearPreferences(PARAM_NAME)
-```
-
 ### **Description**
 
 **Public Methods**
 
 |Return type|Method name|Parameters|Description|
-|-----------|-----------|----------|-----------|
+|:---------:|:---------:|:--------:|:---------:|
 |String| getStringPreference | *stringPreference**, defaultValue |Returns the requested String type value, defaultValue (if provided) or empty string.
 |Boolean| getBooleanPreference | *stringPreference**, defaultValue |Returns the requested Boolean type value, defaultValue (if provided) or false.
 |Int| getIntPreference | *stringPreference**, defaultValue |Returns the requested Int type value, defaultValue (if provided) or -1.
@@ -82,10 +73,29 @@ preferences.clearPreferences(PARAM_NAME)
 |Void| setFloatPreference | *preferenceName**, preference|Set the Float value for persistent store.
 |Void| clearPreferences | *preferenceName**, preference|Deletes the prefenrece given.
 
+### **Usage**
+
+```kotlin
+val preferences = SharedPreferencesManager(context)
+preferences.setStringPreference(PARAM_NAME, value)
+preferences.getStringPreference(PARAM_NAME, defaultValue)
+preferences.clearPreferences(PARAM_NAME)
+```
 
 ## **2. Runtime Permissions Manager**
 
 This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
+
+### **Description**
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Boolean|requestSinglePermission|*permission**|Requests the desired permission and return a boolean value indication whether or not the request was made succesfully or not|
+|Boolean|requestMultiplePermissions|vararg *permissions**|Requests the desired permissions and return a boolean value indication whether or not the request was made succesfully or not|
+|Boolean|permissionGranted|*permission**|Returns a value indicating if the permission was granted or rejected|
+|Boolean|verifyPermissions|*permission**|Checks that all given permissions have been granted by verifying that each entry in the given array is of the value **PackageManager.PERMISION_GRANTED**|
 
 ### **Usage**
 
