@@ -153,9 +153,9 @@ This feature allows you to detect user's location with a very easy setup.
 |:---------:|:---------:|:--------:|:---------:|
 |Void|startLocationUpdates|*listener**, updateInterval, fastestInterval, useLooper|Starts receiving updates from the gps|
 |Void|stopLocationUpdates|-|Stops receiving updates from gps and turn off location provider|
-|Void|getLastLocation|-|Gets user's last known location|
-|Void|getLatitude|-|Gets user's last known latitude|
-|Void|getLongitude|-|Gets user's last known latitude|
+|Location|getLastLocation|-|Gets user's last known location|
+|Double|getLatitude|-|Gets user's last known latitude|
+|Double|getLongitude|-|Gets user's last known latitude|
 |Boolean|areLocationServicesEnabled|-|Returns a boolean value indicating if location services are enabled, up and working, and if required permissions were given.|
 
 **TrackingManagerLocationCallback**
@@ -267,7 +267,21 @@ connection.isConnectedMobile()
 
 ## **7. Validator Utils**
 
-Utility to validate fields very easy.
+### **Description**
+
+Utility to validate fields in a very easy and fun way. Every method inside this class, besides telling you if the given content fullfill  the requirements, it also displays the error (if present).
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Boolean|isEmailValid|container, field, wrongFormat, emptyField|Checks if field is not empty and if the field has an email valid format|
+|Boolean|isEmptyField|container, field, emptyField|Checks if field is or not empty|
+|Boolean|isFieldLongEnough|container, field, fieldMessage|Checks if field's content is long enough|
+|Boolean|isCheckboxChecked|checkbox|Checks if checkbox provided is checked|
+|Boolean|areFieldsTheSame|checkbox|Checks if checkbox provided is checked|
+|Boolean|isValidRFC|container, field, wrongFormatMessage|Checks if rfc provided is valid. It also checks for the verifying digit|
+|Boolean|patternMatches|container, field, pattern, errorMessage|Check if the provided content matches the pattern given
 
 ### **Usage**
 
@@ -279,9 +293,24 @@ val isFieldLongEnough= ValidatorUtils.isFieldLongEnough(textInputLayout, editTex
 
 ## **8. Image Compression**
 
+### **Description**
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Void|compressImage|uri|Compresses the image given as uri.|
+
 This tool helps you when you want to send an image to the server. In most cases, you need to resize it before sending it. That's what this tool is here for. 
 
-First of all, you need to implement ImageCompression's interface. Then you need to call *compressImage* method to compress the image. And that's it.
+**ImageCompressionCallback**
+
+In order to use this feature, you need to implement this callback wherever you need it.
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onImageCompressed|image, fileSize, base64Image|When the compress process is done, this method is called.|
+|onImageCompressedError|error|If some exception is raised, this method is called|
 
 ### **Usage**
 ```kotlin
@@ -302,11 +331,45 @@ class MyClass: ImageCompression.ImageCompressionCallback{
 
 ## **9. Fingerprint Authentication**
 
+### **Description**
+
 The process to authenticate users with fingerprint detection might lead us to bang our heads with the wall. It's a long process to make it work and takes a lot of validations. That's why it was included in here. 
 
-This library provides all the validations required, and the authentication process fully automated. All you need to do is create an instance of *FingerPrintUtils* class and call different methods (depending on your needs). Beside all of this, you also need to implement their callbacks.
+This library provides all the validations required, and the authentication process fully automated. All you need to do is create an instance of *FingerPrintUtils* class and call different methods (depending on your needs). 
 
-If you want to check if the user's device support fingerprint authentication, you must implement *mBasicCallback* in your class. And if you're gonna be using the auth process, you need *mAuthCallback* to handle responses and errors (if present).
+**Importante note:** This feature requires specific callbacks to work properly.
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Void|validateFingerPrint|-|Validates if your device supports fingertip detection|
+|Void|startAuthProcess|-|Starts the authentication process|
+
+**FingerPrintBasicCallback**
+
+You will need this interface when you want to check wether or not the device supports this kind of authentication. The interface will provide you with the necesary methods to indicate the user why his device doesn't support this feature, or, when your device is ready to start the authentication process.
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onNoFingerPrintSensor|-|The device doesn't have fingerprint sensor hardware|
+|onFingerPrintPermissionDenied|-|The fingerprint permission was rejected by user|
+|onNoFingerPrintRegistered|-|The device doesn't have any fingerprint registered|
+|onLockScreenSecurityDisabled|-|The device doesn't have any screen security method enabled (such as NIP, password or pattern)|
+|onFingerPrintReady|-|If every requirement was met, the device is ready to start authentication process|
+
+**FingerPrintAuthCallback**
+
+Once the validation process is done, you need this interface to carry on with the authentication process, and handle errors (if raised).
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onAuthProcessFailed|error|The device doesn't have fingerprint sensor hardware|
+|onAuthenticationError|errorCode, errString|The device doesn't have fingerprint sensor hardware|
+|onAuthenticationFailed|-|The device doesn't have fingerprint sensor hardware|
+|onAuthenticationHelp|helpCode, helpString|The device doesn't have fingerprint sensor hardware|
+|onAuthenticationSucceeded|result|The device doesn't have fingerprint sensor hardware|
+|onTooManyAttempts|errorCode, errString|The device doesn't have fingerprint sensor hardware|
 
 ### **Usage**
 
@@ -415,6 +478,9 @@ If you do it right, you will see something like this:
 
 
 ## **10. Barcode Generation**
+
+### **Description**
+
 This feature allows you to generate QR within ImageView in one single step. Is included as extension, so you can call it everywhere without the need to instantiate some class.
 
 ### **Usage**
@@ -425,8 +491,10 @@ ivQrCode.loadBarcode(text, BarcodeFormat.CODABAR)
 ivQrCode.loadBarcode(text, BarcodeFormat.QR_CODE)
 ```
 
-
 ## **11. Bonus Stuff**
+
+### **Description**
+
 This library also includes useful stuff you may want to use in your project, such as *Material Design Palette*, with every color you can imagine. You simply need to specify the color (blue, green, grey, etc.) and the alpha value represented in a range from 100 to 900.
 
 ### **Usage**
