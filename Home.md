@@ -286,14 +286,23 @@ You can fully customize titles, messages, and colors to fullfill your expectatio
 ```kotlin
 override fun onSetupDialog() {  
   fingerPrintDialog  
+	  //enable or disable dialog's title
 	  .titleEnabled(true)
+	  //choose the title to the dialog
 	  .title(title)
+	  //Show your custom message
 	  .message(customMessage)
+	  //Set your own message to the button
 	  .cancelButton(message)
+	  //Same for the changeMethod button
 	  .changeMethodButton(message)
+	  //Set your favorite icon to display success state
 	  .successIcon(R.drawable.ic_success)
+	  //And also your error starte
 	  .errorIcon(R.drawable.ic_error)
-	  .defaultStateMessage(message)
+	  //Change the default status message to your own
+	  .defaultStatusMessage(message)
+	  //Change the buttons colors
 	  .buttonsColor(R.color.orange)
 }
 ```
@@ -301,7 +310,7 @@ override fun onSetupDialog() {
 ### **Sample**
 If you do it right, you will see something like this: 
 
-![Fingerprint Dialog](https://drive.google.com/open?id=1deT5wG96XTWGACqjqzl-mhUBkedAI5Rm)
+![Fingerprint Dialog](https://media.giphy.com/media/Yl9qAbq0jLKdjeKyXc/giphy.gif)
 
 
 ## **10. Barcode Generation**
