@@ -264,6 +264,45 @@ override fun onTooManyAttempts(errorCode: Int, errString: CharSequence?){
 	//There were many failed attempts. You need to try another method.
 }
 ```
+### **9.1. Fingerprint Dialog**
+
+Besides all of this, this library also provides a *Fingerprint Dialog*. With this, you can forget about all the auth process, now that this dialog does it by itself. You only have to check whether or not some device can or not use this authentication. As explained above, you only have to call  *validateFingerPrint* method to make sure the device fullfill the requirements, and then you're good to go.
+
+
+
+### **Usage**
+
+```kotlin
+//Create an instance of the dialog
+val fingerPrintDialog = FingerPrintDialog()
+//Then, set the listener and implement FingerPrintDialogCallback
+fingerPrintDialog.setListener(this)
+//Show the dialog to start the auth process
+fingerPrintDialog.show(fragmentManager, tag)
+```
+
+You can fully customize titles, messages, and colors to fullfill your expectations. To do so, you must do it under *setupDialog* overriden method. 
+
+```kotlin
+override fun onSetupDialog() {  
+  fingerPrintDialog  
+	  .titleEnabled(true)
+	  .title(title)
+	  .message(customMessage)
+	  .cancelButton(message)
+	  .changeMethodButton(message)
+	  .successIcon(R.drawable.ic_success)
+	  .errorIcon(R.drawable.ic_error)
+	  .defaultStateMessage(message)
+	  .buttonsColor(R.color.orange)
+}
+```
+
+### **Sample**
+If you do it right, you will see something like this: 
+
+![Fingerprint Dialog](https://drive.google.com/open?id=1deT5wG96XTWGACqjqzl-mhUBkedAI5Rm)
+
 
 ## **10. Barcode Generation**
 This feature allows you to generate QR within ImageView in one single step. Is included as extension, so you can call it everywhere without the need to instantiate some class.
