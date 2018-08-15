@@ -67,7 +67,9 @@ preferences.clearPreferences(PARAM_NAME)
 ```
 
 ### **Description**
+
 **Public Methods**
+
 |Return type|Method name|Parameters|Description|
 |-----------|-----------|----------|-----------|
 |String| getStringPreference | *stringPreference**, defaultValue |Returns the requested String type value, defaultValue (if provided) or empty string.
