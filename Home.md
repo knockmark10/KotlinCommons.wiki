@@ -35,7 +35,7 @@ You have multiple features within this library:
  
  [2. Runtime Permissions Manager](https://github.com/knockmark10/KotlinCommons/wiki#2-runtime-permissions-manager)
  
- [3. Geocoder Manager](://github.com/knockmark10/KotlinCommons/wiki#3-geocoder-manager)
+ [3. Geocoder Manager](https://github.com/knockmark10/KotlinCommons/wiki#3-geocoder-manager)
  
  [4. Tracking Manager](https://github.com/knockmark10/KotlinCommons/wiki#4-tracking-manager-gps)
  
