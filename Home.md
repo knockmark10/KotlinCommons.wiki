@@ -128,8 +128,13 @@ override fun onPermissionDenied(permission: String){
 }
 ```
 
+### **Sample**
+
+![enter image description here](https://i.stack.imgur.com/Q7GkS.jpg)
 
 ## **3. Geocoder Manager**
+
+### **Description**
 
 This feature is currently under development. For now you can only get the postal code related to your location.
 
