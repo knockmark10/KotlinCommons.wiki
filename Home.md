@@ -97,6 +97,16 @@ This feature allows you to check if some permission was already requested, and t
 |Boolean|permissionGranted|*permission**|Returns a value indicating if the permission was granted or rejected|
 |Boolean|verifyPermissions|*permission**|Checks that all given permissions have been granted by verifying that each entry in the given array is of the value **PackageManager.PERMISION_GRANTED**|
 
+**PermissionCallback**
+
+In order to use this feature, you need to implement this callback wherever you need it.
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onPermissionGranted|permission|If requested permission was granted, you'll be notified within this method|
+|onPermissionDenied|permission|In case the permission gets rejected, you can handle the actions with this method|
+
+
 ### **Usage**
 
 ```kotlin
@@ -134,6 +144,25 @@ val postalCode = geocoder.getPostalCodeByCoordinates(context, location.latitude,
 ## **4. Tracking Manager (GPS)**
 
 This feature allows you to detect user's location with a very easy setup.
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Void|startLocationUpdates|*listener**, updateInterval, fastestInterval, useLooper|Starts receiving updates from the gps|
+|Void|stopLocationUpdates|-|Stops receiving updates from gps and turn off location provider|
+|Void|getLastLocation|-|Gets user's last known location|
+|Void|getLatitude|-|Gets user's last known latitude|
+|Void|getLongitude|-|Gets user's last known latitude|
+|Boolean|areLocationServicesEnabled|-|Returns a boolean value indicating if location services are enabled, up and working, and if required permissions were given.|
+
+**TrackingManagerLocationCallback**
+
+In order to use this feature, you need to implement this callback wherever you need it.
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onLocationHasChanged|location|Inside this method, you get location updates|
+|onLocationHasChangedError|error|If any exception is raised while trying to get location, you can handle the error with this method.|
+
 
 ### **Usage**
 
