@@ -66,6 +66,21 @@ preferences.getStringPreference(PARAM_NAME, defaultValue)
 preferences.clearPreferences(PARAM_NAME)
 ```
 
+### **Description**
+**Public Methods**
+|Return type|Method name|Parameters|Description|
+|-----------|-----------|----------|-----------|
+|String| getStringPreference | *stringPreference**, defaultValue |Returns the requested String type value, defaultValue (if provided) or empty string.
+|Boolean| getBooleanPreference | *stringPreference**, defaultValue |Returns the requested Boolean type value, defaultValue (if provided) or false.
+|Int| getIntPreference | *stringPreference**, defaultValue |Returns the requested Int type value, defaultValue (if provided) or -1.
+|Float| getFloatPreference | *stringPreference**, defaultValue |Returns the requested Float type value, defaultValue (if provided) or 0f.
+|Void| setStringPreference | *preferenceName**, preference|Set the String value for persistent store.
+|Void| setBooleanPreference | *preferenceName**, preference|Set the Boolean value for persistent store.
+|Void| setIntPreference | *preferenceName**, preference|Set the Int value for persistent store.
+|Void| setFloatPreference | *preferenceName**, preference|Set the Float value for persistent store.
+|Void| clearPreferences | *preferenceName**, preference|Deletes the prefenrece given.
+
+
 ## **2. Runtime Permissions Manager**
 
 This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
