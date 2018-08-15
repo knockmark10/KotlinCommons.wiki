@@ -32,15 +32,25 @@ dependencies {
 You have multiple features within this library:
 
  [1. Shared Preferences](https://github.com/knockmark10/KotlinCommons/wiki#1-shared-preferences)
+ 
  [2. Runtime Permissions Manager](https://github.com/knockmark10/KotlinCommons/wiki#2-runtime-permissions-manager)
+ 
  [3. Geocoder Manager](://github.com/knockmark10/KotlinCommons/wiki#3-geocoder-manager)
+ 
  [4. Tracking Manager](https://github.com/knockmark10/KotlinCommons/wiki#4-tracking-manager-gps)
+ 
  [5. Maps Manager](https://github.com/knockmark10/KotlinCommons/wiki#5-maps-manager)
+ 
  [6. Connectivity Manager](https://github.com/knockmark10/KotlinCommons/wiki#6-connectivity-manager)
+ 
  [7. Validator Utils](https://github.com/knockmark10/KotlinCommons/wiki#7-validator-utils)
+ 
  [8. Image Compression](https://github.com/knockmark10/KotlinCommons/wiki#8-image-compression)
+ 
  [9. Fingerprint Authentication](https://github.com/knockmark10/KotlinCommons/wiki#9-fingerprint-authentication)
+ 
  [10. Barcode Generation](https://github.com/knockmark10/KotlinCommons/wiki#10-barcode-generation)
+ 
  [11. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#11-bonus-stuff)
 
 ## **1. Shared Preferences**
