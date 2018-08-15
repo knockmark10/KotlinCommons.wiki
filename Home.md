@@ -84,9 +84,9 @@ preferences.clearPreferences(PARAM_NAME)
 
 ## **2. Runtime Permissions Manager**
 
-This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
-
 ### **Description**
+
+This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
 
 **Public Methods**
 
@@ -143,7 +143,11 @@ val postalCode = geocoder.getPostalCodeByCoordinates(context, location.latitude,
 
 ## **4. Tracking Manager (GPS)**
 
+### **Description**
+
 This feature allows you to detect user's location with a very easy setup.
+
+**Public Methods**
 
 |Return type|Method name|Parameters|Description|
 |:---------:|:---------:|:--------:|:---------:|
@@ -196,7 +200,25 @@ class MyClass : LocationHasChangedCallback{
 
 ## **5. Maps Manager**
 
+### **Description**
+
 This library contains many extensions and utilities to use Google Maps. You can style your map very easily, or set a custom bitmap marker with barely 1 or 2 lines of code.
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|Bitmap|getMarkerBitmapFromView|*resourceId**|Draws a map marker with provided drawable|
+
+**GoogleMap's extensions**
+
+|Method name|Parameters|Description|
+|:---------:|:--------:|:---------:|
+|setMapStyle|*context**, *style**|Sets desired map style with the enum class given|
+|setDaylightStyle|*context**|Sets the map style according to the daylight, with a fixed style for every daytime|
+|setCurrentPosition|*position**, *position**|Sets the camera to desired position with custom zoom provided|
+|centerCamera|*listMarker**, *zoom**|Centers the camera with a given marker list|
+|centerMarkers|*position**, *position**|Centers the camera with a given LatLng list|
 
 ### **Usage**
 
@@ -219,7 +241,20 @@ googleMap.centerMarkers(context, markersList)
 
 ## **6. Connectivity Manager**
 
+### **Description**
+
 You can check whether user's device is connected to the Internet or not.
+
+**Public Methods**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|NetworkInfo|getNetworkInfo|-|Gets the network info|
+|Boolean|isConnected|-|Checks if there is any connectivity|
+|Boolean|isConnectedWifi|-|Check if there is any connectivity to a Wifi network|
+|Boolean|isConnectedMobile|-|Checks if there is any connectivity to a mobile network|
+|Boolean|isConnectedFast|-|Check if there is fast connectivity|
+|Boolean|isConnectionFast|-|Check if the connection is fast taking into account the kind of network the device is connected on|
 
 ### **Usage**
 
