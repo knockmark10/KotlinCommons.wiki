@@ -378,6 +378,8 @@ This library provides all the validations required, and the authentication proce
 
 **Public Methods**
 
+Please note that all of the method listed below return an instance of the dialog, so all the calls can be chained to set it up and fully customize it.
+
 |Return type|Method name|Parameters|Description|
 |:---------:|:---------:|:--------:|:---------:|
 |Void|validateFingerPrint|-|Validates if your device supports fingertip detection|
