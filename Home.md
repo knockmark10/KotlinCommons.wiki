@@ -59,6 +59,11 @@ This feature provides a persistent store for simple data. Data is persisted to d
 
 ### **Description**
 
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**SharedPreferencesManager**(*context*: Context)|Constructs the class to manage preferences|
+
+
 **Public Methods**
 
 |Return type|Method name|Parameters|Description|
@@ -87,6 +92,11 @@ preferences.clearPreferences(PARAM_NAME)
 ### **Description**
 
 This feature allows you to check if some permission was already requested, and to request permissions at runtime in a very easy way. It is based on _RxPermission_ library. 
+
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**PermissionManager** (*activity*: Activity)|Constructs the class to check if certain permission was granted or rejected.|
+|**PermissionManager** (*activity*: Activity, *listener*: PermissionCallback)|Constructs the class to check and request runtime permissions at will. With the callback supplied you will get the requesting result to handle it as you want|
 
 **Public Methods**
 
@@ -152,6 +162,10 @@ val postalCode = geocoder.getPostalCodeByCoordinates(context, location.latitude,
 
 This feature allows you to detect user's location with a very easy setup.
 
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**TrackingManager** (*context*: Context)|Constructs the class necessary to handle location services. You can request those location updates, and to stop them when needed|
+
 **Public Methods**
 
 |Return type|Method name|Parameters|Description|
@@ -209,6 +223,10 @@ class MyClass : LocationHasChangedCallback{
 
 This library contains many extensions and utilities to use Google Maps. You can style your map very easily, or set a custom bitmap marker with barely 1 or 2 lines of code.
 
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**MapsManager** (*context*: Context)|Constructs the class that allows you to change the marker bitmap with the desired one|
+
 **Public Methods**
 
 |Return type|Method name|Parameters|Description|
@@ -243,12 +261,15 @@ googleMap.addMarker(new MarkerOptions()
 googleMap.centerMarkers(context, markersList)
 ```
 
-
 ## **6. Connectivity Manager**
 
 ### **Description**
 
 You can check whether user's device is connected to the Internet or not.
+
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**ConnectivityManager** (*context*: Context)|Constructs the class that allows you to check for internet connection|
 
 **Public Methods**
 
@@ -300,13 +321,17 @@ val isFieldLongEnough= ValidatorUtils.isFieldLongEnough(textInputLayout, editTex
 
 ### **Description**
 
+This tool helps you when you want to send an image to the server. In most cases, you need to resize it before sending it. That's what this tool is here for. 
+
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**ImageCompression** (*context*: Context, *listener*: ImageCompressionCallback)|Constructs the class that allows you to compress the imagen not only in size, but also in quality|
+
 **Public Methods**
 
 |Return type|Method name|Parameters|Description|
 |:---------:|:---------:|:--------:|:---------:|
 |Void|compressImage|uri|Compresses the image given as uri.|
-
-This tool helps you when you want to send an image to the server. In most cases, you need to resize it before sending it. That's what this tool is here for. 
 
 **ImageCompressionCallback**
 
@@ -343,6 +368,13 @@ The process to authenticate users with fingerprint detection might lead us to ba
 This library provides all the validations required, and the authentication process fully automated. All you need to do is create an instance of *FingerPrintUtils* class and call different methods (depending on your needs). 
 
 **Importante note:** This feature requires specific callbacks to work properly.
+
+|PUBLIC CONSTRUCTOR|DESCRIPTION|
+|:--:|:--:|
+|**FingerPrintUtils** (*activity*: Activity)|Constructs the class that handles the fingerprint authentication process. Without any interface supplie, this class is useless|
+|**FingerPrintUtils** (*activity*: Activity, *basicListener*: FingerPrintBasicCallback)|Constructs the class that handles the starting fingerprint validations. These validations are performed by the class itself and notifies the result via *basicListener* interface|
+|**FingerPrintUtils** (*activity*: Activity, *authListener*: FingerPrintAuthCallback)|Constructs the class that handles the authentication process **WITHOUT** the previous validations. The result of the process will be notified through *FingerPrintAuthCallback* interface|
+|**FingerPrintUtils** (*activity*: Activity, *basicListener*: FingerPrintBasicCallback, *authListener*: FingerPrintAuthCallback)|Constructs the class that handles all the authentication process. When both interfaces are supplied, this class will handle the starting validations, such as the authenticacion process itself. The result will be emitted and the interfaces will receive it|
 
 **Public Methods**
 
@@ -435,9 +467,25 @@ override fun onTooManyAttempts(errorCode: Int, errString: CharSequence?){
 ```
 ### **9.1. Fingerprint Dialog**
 
+### **Description**
+
 Besides all of this, this library also provides a *Fingerprint Dialog*. With this, you can forget about all the auth process, now that this dialog does it by itself. You only have to check whether or not some device can or not use this authentication. As explained above, you only have to call  *validateFingerPrint* method to make sure the device fullfill the requirements, and then you're good to go.
 
+**Public Methods**
 
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|FingerPrintDialog|titleEnabled|enabled|Specifies wheter or not the dialog will display the title|
+|FingerPrintDialog|title|title|Set the title to the dialog|
+|FingerPrintDialog|titleEnabled|enabled|Specifies wheter or not the dialog will display the title|
+|FingerPrintDialog|message|message|Set the message to the dialog|
+|FingerPrintDialog|cancelButton|buttonMessage|Sets the message to the cancel button|
+|FingerPrintDialog|changeMethodButton|buttonMessage|Specifies the message for the button that allows to use another method as authentication method|
+|FingerPrintDialog|successIcon|resId|Pick the success icon to be displayed|
+|FingerPrintDialog|errorIcon|resId|Pick the error icon to be displayed|
+|FingerPrintDialog|setListener|listener|Sets the interface needed to communicate the result of the process|
+|FingerPrintDialog|defaultStatusMessage|statusMessage|Sets the default message to indicate the user what he needs to do to authenticate him|
+|FingerPrintDialog|buttonsColor|resId|Changes the buttons color with the supplied one|
 
 ### **Usage**
 
