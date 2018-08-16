@@ -384,6 +384,7 @@ Please note that all of the method listed below return an instance of the dialog
 |:---------:|:---------:|:--------:|:---------:|
 |Void|validateFingerPrint|-|Validates if your device supports fingertip detection|
 |Void|startAuthProcess|-|Starts the authentication process|
+|Void|stopAuth|-|Stops the authentication process|
 
 **FingerPrintBasicCallback**
 
