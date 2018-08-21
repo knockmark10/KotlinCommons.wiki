@@ -584,7 +584,7 @@ val decryptedPassword = password.decrypt()
 
 ## **12. Bonus Stuff**
 
-### **Material Palette**
+### **12.1. Material Palette**
 
 #### **Description**
 
@@ -624,7 +624,7 @@ tvText.setColor(ContextCompat.getColor(context, R.color.md_grey_200))
 tvText.setColor(ContextCompat.getColor(context, R.color.md_blue_800))
 ```
 
-### **Usefull Extensions**
+### **12.2. Usefull Extensions**
 
 #### **Description**
 
