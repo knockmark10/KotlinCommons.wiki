@@ -26,7 +26,6 @@ dependencies {
 }
 ```
 
-
 ## **What's inside it?**
 
 You have multiple features within this library:
@@ -55,6 +54,24 @@ You have multiple features within this library:
  
  [12. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#12-bonus-stuff)
 
+## **What's new in v2.0**
+
+Since older versions of the library (1.5 and above) there were many methods and classes that were marked as *deprecated* due to the implementation of newer Android API's, or the availability to customize features in an easier and more secure ways to do it.
+
+Below you can find all those methods/classes that were removed from v2.0 and above, and what you can do to replace them.
+
+|Class|Method|Replace with|Type|
+|:--:|:--:|:--:|:--|
+|GPSManager|All|TrackingManager|Class|
+|SharedPreferencesManager|getStringPreference|TrackingManager|Class|
+|SharedPreferencesManager|getBooleanPreference|getSharedPreference|Method|
+|SharedPreferencesManager|getIntPreference|getSharedPreference|Method|
+|SharedPreferencesManager|getFloatPreference|getSharedPreference|Method|
+|SharedPreferencesManager|setStringPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setBooleanPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setIntPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setFloatPreference|setSharedPreference|Method|
+
 ## **1. Shared Preferences**
 
 ### **Description**
@@ -70,22 +87,18 @@ This feature provides a persistent store for simple data. Data is persisted to d
 
 |Return type|Method name|Parameters|Description|
 |:---------:|:---------:|:--------:|:---------:|
-|String| getStringPreference | *stringPreference**, defaultValue |Returns the requested String type value, defaultValue (if provided) or empty string.
-|Boolean| getBooleanPreference | *stringPreference**, defaultValue |Returns the requested Boolean type value, defaultValue (if provided) or false.
-|Int| getIntPreference | *stringPreference**, defaultValue |Returns the requested Int type value, defaultValue (if provided) or -1.
-|Float| getFloatPreference | *stringPreference**, defaultValue |Returns the requested Float type value, defaultValue (if provided) or 0f.
-|Void| setStringPreference | *preferenceName**, preference|Set the String value for persistent store.
-|Void| setBooleanPreference | *preferenceName**, preference|Set the Boolean value for persistent store.
-|Void| setIntPreference | *preferenceName**, preference|Set the Int value for persistent store.
-|Void| setFloatPreference | *preferenceName**, preference|Set the Float value for persistent store.
-|Void| clearPreferences | *preferenceName**, preference|Deletes the prefenrece given.
+|Any*| getSharedPreference| stringPreference, defaultValue |Returns the requested value, defaultValue (if provided) or empty string.
+|Void| setSharedPreference| *stringPreference**, defaultValue |Stores the value provided with the key given.
+|Void| clearPreferences | *preferenceName**, preference|Deletes the preference given.
+
+**Note:** The return value of the shared preference depends on the default value type provided.
 
 ### **Usage**
 
 ```kotlin
 val preferences = SharedPreferencesManager(context)
-preferences.setStringPreference(PARAM_NAME, value)
-preferences.getStringPreference(PARAM_NAME, defaultValue)
+preferences.setSharedPreference(PARAM_NAME, value)
+preferences.getSharedPreference(PARAM_NAME, defaultValue)
 preferences.clearPreferences(PARAM_NAME)
 ```
 
