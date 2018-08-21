@@ -1,3 +1,4 @@
+
 # **Welcome to Kotlin Commons!**
 
 Why did I decide to do this library? When you're developing an app, you _copy-paste_ the same code over and over again, with the same mistakes. So I decided to build this library to reduce boilerplate, and that's how this library was born. It's under constant development and you can use it anytime you want.
@@ -50,14 +51,16 @@ You have multiple features within this library:
  [9. Fingerprint Authentication](https://github.com/knockmark10/KotlinCommons/wiki#9-fingerprint-authentication)
  
  [10. Barcode Generation](https://github.com/knockmark10/KotlinCommons/wiki#10-barcode-generation)
+
+ [11. Encryption](https://github.com/knockmark10/KotlinCommons/wiki#10-barcode-generation)
  
- [11. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#11-bonus-stuff)
+ [12. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#11-bonus-stuff)
 
 ## **1. Shared Preferences**
 
-This feature provides a persistent store for simple data. Data is persisted to disk asynchronously. You can save Int, String or Boolean. And you can even clear preferences.
-
 ### **Description**
+
+This feature provides a persistent store for simple data. Data is persisted to disk asynchronously. You can save Int, String or Boolean. And you can even clear preferences.
 
 |PUBLIC CONSTRUCTOR|DESCRIPTION|
 |:--:|:--:|
@@ -185,7 +188,6 @@ In order to use this feature, you need to implement this callback wherever you n
 |:-----:|:----------:|:---------:|
 |onLocationHasChanged|location|Inside this method, you get location updates|
 |onLocationHasChangedError|error|If any exception is raised while trying to get location, you can handle the error with this method.|
-
 
 ### **Usage**
 
@@ -547,13 +549,74 @@ ivQrCode.loadBarcode(text, BarcodeFormat.CODABAR)
 ivQrCode.loadBarcode(text, BarcodeFormat.QR_CODE)
 ```
 
-## **11. Bonus Stuff**
+## **11. Encryption**
 
 ### **Description**
 
-This library also includes useful stuff you may want to use in your project, such as *Material Design Palette*, with every color you can imagine. You simply need to specify the color (blue, green, grey, etc.) and the alpha value represented in a range from 100 to 900.
+This tool helps you to encrypt/decrypt strings in a very easy way. It is defined as a part of an extension. This feature is based on [*Encryption*](https://github.com/simbiose/Encryption) library.
+
+**Public Methods (String extension)**
+
+|Return type|Method name|Parameters|Description|
+|:---------:|:---------:|:--------:|:---------:|
+|String|encrypt|-|Encrypts a string an returns the converted string, or *empty string* if something went wrong with the process |
+|String|customEncrypt|key, salt, iv|Encrypts a string with custom parameters, an returns the converted string, or *empty string* if something went wrong with the process |
+|String|decrypt|-|Decrypts the given string an returns the decoded string, or *empty string* if something went wrong with the process |
+|String|customDecrypt|key, salt, iv|Decrypts a string with custom parameters, an returns the converted string, or *empty string* if something went wrong with the process |
+|String|encryptAsync|listener*|Encrypts the given string in an asynchronous way. To get the result back, you need to provide ***CryptoUtilsCallback***|
+|String|decryptAsync|listener*|Decrypts the given string in an asynchronous way. To get the result back, you need to provide ***CryptoUtilsCallback***|
+
+**CryptoUtilsCallback**
+
+Interface needed to get the decryption result back when requested in an asynchronous way.
+
+|Method | Parameters |Description|
+|:-----:|:----------:|:---------:|
+|onSuccess|value|Returns the result of the encrypting/decrypting process|
+|onError|error|Returns the error back to handle it|
 
 ### **Usage**
+```kotlin
+...
+val password = "MyPassword"
+val encryptedPassword = password.encrypt()
+val decryptedPassword = password.decrypt()
+```
+
+## **12. Bonus Stuff**
+
+### **Material Palette**
+
+#### **Description**
+
+The library already has all material design color palette added. All you need to do is to pick one of the colors. Below there is a table that shows how to build the name of the colors available.
+
+| Material Design Color Name|Alpha Values Spec|Example
+|:-----:|:----------:|:---------:|:---------:|
+|red|[50 - 500_75]|md_red_50|
+|pink|[50 - 500_75]|md_pink_100|
+|purple|[50 - 500_75]|md_purple_200|
+|deep_purple|[50 - 500_75]|md_deep_purple_300|
+|indigo|[50 - 500_75]|md_indigo_400|
+|blue|[50 - 500_75]|md_blue_500|
+|light_blue|[50 - 500_75]|md_light_blue_600|
+|cyan|[50 - 500_75]|md_cyan_700|
+|teal|[50 - 500_75]|md_teal_800|
+|green|[50 - 500_75]|md_green_900|
+|light_green|[50 - 500_75]|md_light_green_A100|
+|lime|[50 - 500_75]|md_lime_A200|
+|yellow|[50 - 500_75]|md_yellow_A400|
+|amber|[50 - 500_75]|md_amber_A700|
+|orange|[50 - 500_75]|md_orange_500_25|
+|deep_orange|[50 - 500_75]|md_deep_orange_500_50|
+|brown|[50 - 500_75]|md_brown_500_75|
+|grey|[50 - 500_75]|md_grey_800|
+|blue_grey|[50 - 500_75]|md_blue_grey_800|
+|falcon|[50 - 500_75]|md_falcon_800|
+|black|[1000 - 1000_75]|md_black_1000_50|
+|white|[1000 - 1000_75]|md_falcon_1000_75|
+
+#### **Usage**
 ```kotlin
 ...
 //To specify a light grey
@@ -562,7 +625,11 @@ tvText.setColor(ContextCompat.getColor(context, R.color.md_grey_200))
 tvText.setColor(ContextCompat.getColor(context, R.color.md_blue_800))
 ```
 
-Along with this features, you can also find some useful extensions. For instance, you can load url images into ImageView.
+### **Usefull Extensions**
+
+#### **Description**
+
+This library also provides many usefull extensions for the most commons tasks. Look at the table below to know what you can do.
 
 ### **Usage**
 ```kotlin
