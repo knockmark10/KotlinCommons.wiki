@@ -1,4 +1,3 @@
-
 # **Welcome to Kotlin Commons!**
 
 Why did I decide to do this library? When you're developing an app, you _copy-paste_ the same code over and over again, with the same mistakes. So I decided to build this library to reduce boilerplate, and that's how this library was born. It's under constant development and you can use it anytime you want.
@@ -52,9 +51,9 @@ You have multiple features within this library:
  
  [10. Barcode Generation](https://github.com/knockmark10/KotlinCommons/wiki#10-barcode-generation)
 
- [11. Encryption](https://github.com/knockmark10/KotlinCommons/wiki#10-barcode-generation)
+ [11. Encryption](https://github.com/knockmark10/KotlinCommons/wiki#11-encryption)
  
- [12. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#11-bonus-stuff)
+ [12. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#12-bonus-stuff)
 
 ## **1. Shared Preferences**
 
@@ -591,8 +590,8 @@ val decryptedPassword = password.decrypt()
 
 The library already has all material design color palette added. All you need to do is to pick one of the colors. Below there is a table that shows how to build the name of the colors available.
 
-| Material Design Color Name|Alpha Values Spec|Example
-|:-----:|:----------:|:---------:|:---------:|
+| Material Design Color Name|Alpha Values Spec|Example|
+|:-----:|:----------:|:---------:|
 |red|[50 - 500_75]|md_red_50|
 |pink|[50 - 500_75]|md_pink_100|
 |purple|[50 - 500_75]|md_purple_200|
