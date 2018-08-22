@@ -26,6 +26,24 @@ dependencies {
 }
 ```
 
+## **What's new in v2.0**
+
+Since older versions of the library (1.5 and above) there were many methods and classes that were marked as *deprecated* due to the implementation of newer Android API's, or the availability to customize features in an easier and more secure ways to do it.
+
+Below you can find all those methods/classes that were removed from v2.0 and above, and what you can do to replace them.
+
+|Class|Method|Replace with|Type|
+|:--:|:--:|:--:|:--|
+|GPSManager|All|TrackingManager|Class|
+|SharedPreferencesManager|getStringPreference|getSharedPreference|Method|
+|SharedPreferencesManager|getBooleanPreference|getSharedPreference|Method|
+|SharedPreferencesManager|getIntPreference|getSharedPreference|Method|
+|SharedPreferencesManager|getFloatPreference|getSharedPreference|Method|
+|SharedPreferencesManager|setStringPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setBooleanPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setIntPreference|setSharedPreference|Method|
+|SharedPreferencesManager|setFloatPreference|setSharedPreference|Method|
+
 ## **What's inside it?**
 
 You have multiple features within this library:
@@ -53,24 +71,6 @@ You have multiple features within this library:
  [11. Encryption](https://github.com/knockmark10/KotlinCommons/wiki#11-encryption)
  
  [12. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#12-bonus-stuff)
-
-## **What's new in v2.0**
-
-Since older versions of the library (1.5 and above) there were many methods and classes that were marked as *deprecated* due to the implementation of newer Android API's, or the availability to customize features in an easier and more secure ways to do it.
-
-Below you can find all those methods/classes that were removed from v2.0 and above, and what you can do to replace them.
-
-|Class|Method|Replace with|Type|
-|:--:|:--:|:--:|:--|
-|GPSManager|All|TrackingManager|Class|
-|SharedPreferencesManager|getStringPreference|TrackingManager|Class|
-|SharedPreferencesManager|getBooleanPreference|getSharedPreference|Method|
-|SharedPreferencesManager|getIntPreference|getSharedPreference|Method|
-|SharedPreferencesManager|getFloatPreference|getSharedPreference|Method|
-|SharedPreferencesManager|setStringPreference|setSharedPreference|Method|
-|SharedPreferencesManager|setBooleanPreference|setSharedPreference|Method|
-|SharedPreferencesManager|setIntPreference|setSharedPreference|Method|
-|SharedPreferencesManager|setFloatPreference|setSharedPreference|Method|
 
 ## **1. Shared Preferences**
 
@@ -130,7 +130,6 @@ In order to use this feature, you need to implement this callback wherever you n
 |:-----:|:----------:|:---------:|
 |onPermissionGranted|permission|If requested permission was granted, you'll be notified within this method|
 |onPermissionDenied|permission|In case the permission gets rejected, you can handle the actions with this method|
-
 
 ### **Usage**
 
@@ -639,9 +638,86 @@ tvText.setColor(ContextCompat.getColor(context, R.color.md_blue_800))
 
 ### **12.2. Usefull Extensions**
 
-#### **Description**
+#### **12.2.1. Description**
 
 This library also provides many usefull extensions for the most commons tasks. Look at the table below to know what you can do.
+
+#### **12.2.2. Activity Extensions**
+
+These extensions required an activity to be performed. You can use them to get metrics or to hide soft keyboard.
+
+|Extension Type|Extension Name|Parameters|Description|
+|:-------:|:---------:|:--------:|:------:|
+|Activity|hideSoftKeyboard|view|Hides the keyboard of the input given|
+|Activity|windowHeight|-|Returns the height of the current screen|
+|Activity|windowWidth|-|Returns the width of the current screen|
+
+#### **12.2.2.1 . Usage**
+
+```kotlin
+val myView = findViewById(R.id.view)
+activity.hideSoftKeyboard(myView )
+```
+
+#### **12.2.3. Fragment Manager Extensions**
+
+Are you tired of fragment transactions? Then, you may find these extensions very usefull. They simplify you code style in a very cool way.
+
+|Extension Type|Extension Name|Parameters|Description|
+|:-------:|:---------:|:--------:|:------:|
+|FragmentManager|add|containerViewId, fragment|Adds a fragments to the stack|
+|FragmentManager|removeLastFragment|-|Pops up back stack|
+|FragmentManager|replaceFragment|containerViewId, fragment|Perfoms the replacing fragment transaction|
+|FragmentManager|replaceFragmentAllowingStateLoss|containerViewId, fragment|Perfoms the replacing fragment transaction allowing state loss|
+
+#### **12.2.3.1. Usage**
+
+```kotlin
+...
+fragmentManager.replaceFragment(container, yourFragment)
+//if you want to allow state loss 
+fragmentManager.replaceFragmentAllowingStateLoss(container, yourFragment)
+```
+
+#### **12.2.4. View Extensions**
+
+These extensions allow you to change the state of the views with one sinlge line of code per action. 
+
+|Extension Type|Extension Name|Parameters|Description|
+|:-------:|:---------:|:--------:|:------:|
+|View|visible|-|Changes the visibility of the view to **VISIBLE**|
+|View|invisible|-|Changes the visibility of the view to **INVISIBLE**|
+|View|gone|-|Changes the visibility of the view to **GONE**|
+|View|setDrawableBackground|drawableResId|Sets some drawable background to the view|
+|View|inflate|layoutRes|Sets some color background to the view|
+|View|snack|message, length|Shows a snackbar with the message and duration provided|
+|ViewGroup|setBackgroundColor|drawableResId|Inflates the view with the root attached to it|
+|ViewGroup|setBackgroundColor|drawableResId|Inflates the view with the root attached to it|
+
+#### **12.2.4.1. Usage**
+```kotlin
+...
+view.gone()
+view.visible()
+```
+
+#### **12.2.5. Another Extensions**
+
+Some other usefull extensions you can find here.
+
+|Extension Type|Extension Name|Parameters|Description|
+|:-------:|:---------:|:--------:|:------:|
+|ImageView|loadUrl|url, requestOptions|Loads the url especified in the image provided, with generic placeholder|
+|ImageView|loadUrl|url, requestOptions, placeholder, error|Loads the url especified in the image provided, with the provided placeholder|
+
+#### **12.2.6. Image Loading**
+
+Last but not least, there's an image loading extension, and it's a very powerful one. Below you can find every variation.
+
+|Extension Type|Extension Name|Parameters|Description|
+|:-------:|:---------:|:--------:|:------:|
+|ClosedRange|random|-|Generates a random number between the clsed range provided|
+|Drawable|changeDrawableColor|context, color|Changes the color of the drawable provided|
 
 ### **Usage**
 ```kotlin
@@ -652,22 +728,6 @@ ivUser.loadUrl(url, RequestOptions.fitCenter())
 ivUser.loadCircularView(url or bitmap)
 ```
 
-You can change the visibility of a view by only calling *gone()* or *visible()* methods.
-
-### **Usage**
-```kotlin
-...
-view.gone()
-view.visible()
-```
-
-Are you tired of fragment transactions? Well, I have good news. You can simplify all those lines of code into this one:
-```kotlin
-...
-fragmentManager.replaceFragment(container, yourFragment)
-//if you want to allow state loss 
-fragmentManager.replaceFragmentAllowingStateLoss(container, yourFragment)
-```
 You want to generate random numbers? You got it! You simply need to do the following:
 ```kotlin
 ...
