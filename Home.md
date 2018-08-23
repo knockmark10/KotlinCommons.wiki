@@ -707,8 +707,8 @@ Some other usefull extensions you can find here.
 
 |Extension Type|Extension Name|Parameters|Description|
 |:-------:|:---------:|:--------:|:------:|
-|ImageView|loadUrl|url, requestOptions|Loads the url especified in the image provided, with generic placeholder|
-|ImageView|loadUrl|url, requestOptions, placeholder, error|Loads the url especified in the image provided, with the provided placeholder|
+|ClosedRange|random|-|Generates a random number between the clsed range provided|
+|Drawable|changeDrawableColor|context, color|Changes the color of the drawable provided|
 
 #### **12.2.6. Image Loading**
 
@@ -716,21 +716,16 @@ Last but not least, there's an image loading extension, and it's a very powerful
 
 |Extension Type|Extension Name|Parameters|Description|
 |:-------:|:---------:|:--------:|:------:|
-|ClosedRange|random|-|Generates a random number between the clsed range provided|
-|Drawable|changeDrawableColor|context, color|Changes the color of the drawable provided|
+|ImageView|loadUrl|url, requestOptions|Loads the url especified in the image provided, with generic placeholder|
+|ImageView|loadUrl|url, requestOptions, placeholder, error|Loads the url especified in the image provided, with the provided placeholder|
+|ImageView|loadCircularView|url, *placeholder**|Loads the url especified in the image provided with a circular border. **Placeholder** can be provided as well|
+|ImageView|loadCircularView|bitmap, *placeholder**|Loads the bitmap especified in the image provided with a circular border. **Placeholder** can be provided as well|
 
-### **Usage**
-```kotlin
-...
-//You can also set the scale type
-ivUser.loadUrl(url, RequestOptions.fitCenter())
-//And you can round it with no problem
-ivUser.loadCircularView(url or bitmap)
-```
+#### **12.2.6.1. Usage**
 
-You want to generate random numbers? You got it! You simply need to do the following:
 ```kotlin
-...
-//Generate random numbers from 1 to 10
-(0..10).random()
+//Loads the URL within myView and sets custom placeholder
+myView.loadUrl(url, R.drawable.placeholder, R.drawable.error)
+//Loads the bitmap image with circular border and default placehold
+myView.loadCircularView(bitmap)
 ```
