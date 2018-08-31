@@ -71,7 +71,7 @@ You have multiple features within this library:
  
  [7. Validator Utils](https://github.com/knockmark10/KotlinCommons/wiki#7-validator-utils)
  
- [~~8. Image Compression~~](https://github.com/knockmark10/KotlinCommons/wiki#8-image-compression)
+ [~~8. Image Compression~~](https://github.com/knockmark10/KotlinCommons/wiki#deprecated-8-image-compression)
  
  [9. Fingerprint Authentication](https://github.com/knockmark10/KotlinCommons/wiki#9-fingerprint-authentication)
  
