@@ -79,9 +79,9 @@ You have multiple features within this library:
 
  [11. Encryption](https://github.com/knockmark10/KotlinCommons/wiki#11-encryption)
  
- [12. ImageHandler](https://github.com/knockmark10/KotlinCommons/wiki#13-image-handler)
+ [12. ImageHandler](https://github.com/knockmark10/KotlinCommons/wiki#12-image-handler)
  
- [13. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#12-bonus-stuff)
+ [13. Bonus Stuff](https://github.com/knockmark10/KotlinCommons/wiki#13-bonus-stuff)
 
 ## **1. Shared Preferences**
 
